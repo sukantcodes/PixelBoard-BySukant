@@ -156,12 +156,12 @@ val generateGboardVersionBindings = tasks.register<GenerateTargetBindingsTask>(
 
 patches {
     about {
-        name = "PixelBoard Patches"
-        description = "Patches for PixelBoard (Gboard)."
-        source = "https://github.com/Akshayykadam/PixelBoard"
-        author = "Akshay Kadam"
-        contact = "https://github.com/Akshayykadam/PixelBoard/issues"
-        website = "https://github.com/Akshayykadam/PixelBoard"
+        name = "PixelBoard By Sukant Patches"
+        description = "Sukant Codes fork patches for PixelBoard (Gboard)."
+        source = "https://github.com/sukantcodes/PixelBoard-BySukant"
+        author = "Sukant Codes"
+        contact = "https://github.com/sukantcodes/PixelBoard-BySukant/issues"
+        website = "https://github.com/sukantcodes/PixelBoard-BySukant"
         license = "GPLv3"
     }
 }
