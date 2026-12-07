@@ -15,6 +15,11 @@ jobs:
   test:
     name: Unit Tests & Wiring Verification
     runs-on: ubuntu-latest
+    env:
+      # Use a PAT with read:packages for Morphe's private GitHub Packages registry.
+      # The built-in token is only a fallback and may not have access to that package.
+      GITHUB_ACTOR: ${{ secrets.MORPHE_GITHUB_USER || github.actor }}
+      GITHUB_TOKEN: ${{ secrets.MORPHE_PACKAGES_TOKEN || secrets.GITHUB_TOKEN }}
     steps:
       - name: Checkout Source Code
         uses: actions/checkout@v4
@@ -35,6 +40,9 @@ jobs:
   patch_bundle:
     name: Compile PixelBoard Patch Bundle
     runs-on: ubuntu-latest
+    env:
+      GITHUB_ACTOR: ${{ secrets.MORPHE_GITHUB_USER || github.actor }}
+      GITHUB_TOKEN: ${{ secrets.MORPHE_PACKAGES_TOKEN || secrets.GITHUB_TOKEN }}
     steps:
       - name: Checkout Source Code
         uses: actions/checkout@v4
