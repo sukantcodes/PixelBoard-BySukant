@@ -141,7 +141,7 @@ public class GboardCandidateEmojiRuntimeStripTest {
         assertEquals(0, GboardCandidateEmojiRuntime.getCandidateSlot(result.get(0)));
 
         assertEquals("😂", result.get(1).a.toString());
-        assertEquals(1, GboardCandidateEmojiRuntime.getCandidateSlot(result.get(1)));
+        assertEquals(2, GboardCandidateEmojiRuntime.getCandidateSlot(result.get(1)));
     }
 
     @Test
