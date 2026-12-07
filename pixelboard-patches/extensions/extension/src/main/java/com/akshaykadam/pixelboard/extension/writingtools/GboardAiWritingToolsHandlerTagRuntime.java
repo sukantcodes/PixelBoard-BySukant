@@ -3,6 +3,7 @@ package com.akshaykadam.pixelboard.extension.writingtools;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.UserManager;
+import java.lang.reflect.Method;
 
 /**
  * Restores Gboard server handler readiness tags in 18.8.3+ when AI Writing Tools runs
@@ -88,6 +89,16 @@ public final class GboardAiWritingToolsHandlerTagRuntime {
 
     private static boolean isUserUnlocked(Context context) {
         UserManager userManager = (UserManager) context.getSystemService(Context.USER_SERVICE);
-        return userManager == null || userManager.isUserUnlocked();
+        if (userManager == null) {
+            return true;
+        }
+        // Reflect to avoid a direct API method reference that Robolectric's older
+        // android.jar stubs may not expose during local JVM tests.
+        try {
+            Method method = UserManager.class.getMethod("isUserUnlocked");
+            return Boolean.TRUE.equals(method.invoke(userManager));
+        } catch (ReflectiveOperationException | LinkageError ignored) {
+            return true;
+        }
     }
 }
