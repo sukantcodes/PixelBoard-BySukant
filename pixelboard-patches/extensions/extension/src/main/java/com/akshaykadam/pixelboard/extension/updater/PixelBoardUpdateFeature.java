@@ -87,6 +87,16 @@ public final class PixelBoardUpdateFeature implements GboardPatchesSettingsContr
             if (now - lastCheck > ONE_HOUR_MS) {
                 String installedVersion = resolveInstalledVersion(context);
                 updateManager.checkForUpdates(context, installedVersion, (status, releaseInfo, msg) -> {
+                    if (status == PixelBoardUpdateManager.Status.UPDATE_AVAILABLE
+                            && releaseInfo != null
+                            && releaseInfo.hasApkAsset()
+                            && PixelBoardUpdateManager.isAutoDownloadEnabled(context)
+                            && context instanceof Activity activity
+                            && PixelBoardUpdateManager.markAutoDownloadStarted(context, releaseInfo.getVersion())) {
+                        updateManager.downloadAndInstall(activity, releaseInfo, () -> {
+                            GboardPatchesSettingsContract.refresh(host);
+                        });
+                    }
                     GboardPatchesSettingsContract.refresh(host);
                 });
             }
@@ -301,6 +311,16 @@ public final class PixelBoardUpdateFeature implements GboardPatchesSettingsContr
                 PixelBoardUpdateManager.isAutoCheckEnabled(context),
                 value -> {
                     PixelBoardUpdateManager.setAutoCheckEnabled(context, value);
+                    GboardPatchesSettingsContract.refresh(host);
+                }));
+
+        prefRows.add(new GboardPatchesSettingsContract.ToggleRow(
+                GboardSettingsText.get(context, R.string.gboard_patches_update_pref_autodownload_title),
+                GboardSettingsText.get(context, R.string.gboard_patches_update_pref_autodownload_summary),
+                true,
+                PixelBoardUpdateManager.isAutoDownloadEnabled(context),
+                value -> {
+                    PixelBoardUpdateManager.setAutoDownloadEnabled(context, value);
                     GboardPatchesSettingsContract.refresh(host);
                 }));
 
