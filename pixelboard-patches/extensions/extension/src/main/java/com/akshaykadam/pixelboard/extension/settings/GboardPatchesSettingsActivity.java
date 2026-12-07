@@ -2957,7 +2957,8 @@ public final class GboardPatchesSettingsActivity extends Activity
             finish();
             return true;
         }
-        if (ACTION_UPDATES.equals(intent.getAction())) {
+        if (ACTION_UPDATES.equals(intent.getAction())
+                || (getPackageName() + ".action.UPDATES").equals(intent.getAction())) {
             for (GboardPatchesSettingsContract.Feature feature : features) {
                 if (feature instanceof PixelBoardUpdateFeature) {
                     standaloneFeatureMode = true;
