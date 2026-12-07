@@ -77,21 +77,6 @@ jobs:
           path: pixelboard-patches/patches/build/libs/*.mpp
           if-no-files-found: error
           retention-days: 14
-      - name: Publish rebuilt patch bundle to this feature branch
-        if: github.event_name == 'push'
-        run: |
-          PATCH_VERSION=$(grep -E "^version[[:space:]]*=" pixelboard-patches/gradle.properties | cut -d'=' -f2 | tr -d ' ')
-          mkdir -p patches
-          cp "pixelboard-patches/patches/build/libs/patches-${PATCH_VERSION}.mpp" patches/PixelBoard.mpp
-          cp "pixelboard-patches/patches/build/libs/patches-${PATCH_VERSION}.mpp" "patches/patches-${PATCH_VERSION}.mpp"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add patches/PixelBoard.mpp "patches/patches-${PATCH_VERSION}.mpp"
-          if ! git diff --cached --quiet; then
-            git commit -m "Publish rebuilt PixelBoard patch bundle"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
-          fi
-
   build_apk:
     name: Build, Sign & Verify PixelBoard APK
     runs-on: ubuntu-latest
