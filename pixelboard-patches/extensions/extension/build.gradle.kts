@@ -72,12 +72,12 @@ android {
     }
 
     defaultConfig {
-        buildConfigField("String", "PATCH_AUTHOR", "\"Akshay Kadam\"")
-        buildConfigField("String", "PATCH_AUTHOR_URL", "\"https://github.com/Akshayykadam\"")
+        buildConfigField("String", "PATCH_AUTHOR", "\"Sukant Codes\"")
+        buildConfigField("String", "PATCH_AUTHOR_URL", "\"https://github.com/sukantcodes\"")
         buildConfigField(
             "String",
             "PATCH_REPOSITORY_URL",
-            "\"https://github.com/Akshayykadam/PixelBoard\""
+            "\"https://github.com/sukantcodes/PixelBoard-BySukant\""
         )
         buildConfigField("String", "PATCH_VERSION", "\"${project.version}\"")
     }
