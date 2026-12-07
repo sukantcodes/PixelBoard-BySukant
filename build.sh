@@ -142,6 +142,7 @@ if [[ ! -f "$KEYSTORE_PATH" ]]; then
     mkdir -p "$(dirname "$KEYSTORE_PATH")"
     "$KEYTOOL_BIN" -genkeypair \
         -keystore "$KEYSTORE_PATH" \
+        -storetype JKS \
         -alias "$KEY_ALIAS" \
         -keyalg RSA \
         -keysize 2048 \
