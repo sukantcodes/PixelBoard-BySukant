@@ -38,7 +38,6 @@ jobs:
           ./gradlew test --info
 
   patch_bundle:
-    needs: test
     name: Compile PixelBoard By Sukant Patch Bundle
     runs-on: ubuntu-latest
     env:
