@@ -357,7 +357,7 @@ public final class PixelBoardUpdateFeature implements GboardPatchesSettingsContr
                 "Sukant Codes (@sukantcodes)",
                 true));
         infoRows.add(new GboardPatchesSettingsContract.NavigationRow(
-                "GitHub Profile",
+                "Visit My GitHub",
                 "github.com/sukantcodes",
                 true,
                 () -> PixelBoardUpdateManager.openReleasePage(context, "https://github.com/sukantcodes")));
