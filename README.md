@@ -143,8 +143,8 @@ Run `./build.sh --rebuild input/gboard.apk` to compile the customized patch bund
 
 ## Installation Guide
 
-### Option A: Direct Download on Your Phone (Easiest)
-1. Download [**PixelBoard Stable APK (v1.3.9, 83 MB)**](https://github.com/Akshayykadam/PixelBoard/releases/download/1.3.9/PixelBoard-1.3.9.apk) (or view the [**v1.3.9 Release Page**](https://github.com/Akshayykadam/PixelBoard/releases/tag/1.3.9)).
+### Option A: Upstream APK reference (not this fork)
+1. Download [**Upstream PixelBoard APK (v1.3.9, 83 MB)**](https://github.com/Akshayykadam/PixelBoard/releases/download/1.3.9/PixelBoard-1.3.9.apk) (or view the [**v1.3.9 Release Page**](https://github.com/Akshayykadam/PixelBoard/releases/tag/1.3.9)).
 2. Tap the downloaded `.apk` in your notification drawer or Downloads folder.
 3. If prompted, toggle **"Allow from this source"** and tap **Install**.
 4. Enable PixelBoard in **Settings > System > Languages & input > On-screen keyboard**.
@@ -153,7 +153,7 @@ Run `./build.sh --rebuild input/gboard.apk` to compile the customized patch bund
 Connect your Android phone via USB with USB Debugging enabled:
 ```bash
 adb install -r PixelBoard-1.3.9.apk
-adb shell am force-stop com.akshaykadam.pixelboard
+adb shell am force-stop com.sukantcodes.pixelboard
 ```
 *(If building from source locally, use `adb install -r output/PixelBoard.apk`)*
 
@@ -161,7 +161,7 @@ adb shell am force-stop com.akshaykadam.pixelboard
 You can patch your stock Gboard APK directly on your phone using **Morphe Manager**:
 1. Install **Morphe Manager** on your Android device.
 2. Get the two required files:
-   - **Patch Bundle**: [**PixelBoard.mpp**](https://raw.githubusercontent.com/sukantcodes/PixelBoard-BySukant/showcase/1.3.9-baseline/patches/PixelBoard.mpp) (or versioned [**patches-1.3.9.mpp**](https://github.com/Akshayykadam/PixelBoard/releases/download/1.3.9/patches-1.3.9.mpp))
+   - **Patch Bundle**: [**PixelBoard.mpp**](https://raw.githubusercontent.com/sukantcodes/PixelBoard-BySukant/showcase/1.3.9-baseline/patches/PixelBoard.mpp) (or versioned [**patches-1.3.9.mpp**](https://raw.githubusercontent.com/sukantcodes/PixelBoard-BySukant/showcase/1.3.9-baseline/patches/patches-1.3.9.mpp))
    - **Stock Base APK**: Download the official base bundle from [**APKMirror (Gboard 18.8.3 arm64-v8a)**](https://www.apkmirror.com/apk/google-inc/gboard/gboard-the-google-keyboard-18-8-3-1022711984-release/gboard-the-google-keyboard-18-8-3-1022711984-release-arm64-v8a-android-apk-download/).
 3. Load `PixelBoard.mpp` (or `patches-1.3.9.mpp`) as the patch source in Morphe Manager.
 4. When Morphe offers to find the APK, choose **No, I already have it** (or select **Storage**) and pick the downloaded APKMirror `.apkm` or standalone `.apk`. Morphe verifies the original signature and merges splits when needed.
