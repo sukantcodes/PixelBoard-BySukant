@@ -12,6 +12,8 @@ import android.content.SharedPreferences;
 import org.junit.After;
 import org.junit.Assert;
 import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.RobolectricTestRunner;
 
 import java.util.Arrays;
 import java.util.Collection;
@@ -20,6 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
+@RunWith(RobolectricTestRunner.class)
 public final class GboardRamblerFixesTest {
 
     public static final class FakeLanguageTag {
