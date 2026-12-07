@@ -866,7 +866,7 @@ public final class GboardClipboardClearRuntime {
                 }
                 // Use negative keys so Gboard's adapter removes items cleanly from n without
                 // firing conflicting per-item notifyItemRemoved indices before notifyDataSetChanged.
-                toDelete.put(-1 - toDelete.size(), item);
+                toDelete.put(Integer.MIN_VALUE + toDelete.size(), item);
             }
             if (toDelete.size() == 0) {
                 onClipboardDataUpdated(clipboardKeyboard);
