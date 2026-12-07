@@ -197,15 +197,10 @@ with open(output, "w") as file:
     json.dump(profiles, file)
 PY
 
-# The upstream updater is certificate-pinned to the original PixelBoard release key.
-# Keep it disabled for this fork until its update verifier is explicitly migrated to this key.
-PIXELBOARD_RELEASE_CERTIFICATE_SHA256="07e18f42ec4f5f179dd25b8efab17c992a1fabf7e2deb37e4c4972e9e830e63d"
-INCLUDE_UPDATER=false
-if [[ "$SIGNING_CERTIFICATE_SHA256" == "$PIXELBOARD_RELEASE_CERTIFICATE_SHA256" ]]; then
-    INCLUDE_UPDATER=true
-else
-    echo "ℹ️ Updater omitted: this custom signing certificate is not the upstream pinned release certificate."
-fi
+# Enable the fork's GitHub Releases updater. The downloaded APK is handed to
+# Android Package Installer, which enforces package identity and signing-key continuity
+# before allowing an update to replace the installed app.
+INCLUDE_UPDATER=true
 
 "$JAVA_BIN" "-Dpixelboard.includeUpdater=$INCLUDE_UPDATER" -jar tools/patcher.jar patch \
     --patches="$MPP_PATH" \
