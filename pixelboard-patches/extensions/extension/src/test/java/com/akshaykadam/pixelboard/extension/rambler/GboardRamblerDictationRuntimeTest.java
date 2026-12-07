@@ -9,10 +9,13 @@ package com.akshaykadam.pixelboard.extension.rambler;
 
 import org.junit.Assert;
 import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.RobolectricTestRunner;
 
 import java.util.Collections;
 import java.util.List;
 
+@RunWith(RobolectricTestRunner.class)
 public final class GboardRamblerDictationRuntimeTest {
 
     public static class FakeDiff {

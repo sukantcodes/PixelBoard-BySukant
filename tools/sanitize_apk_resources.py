@@ -156,9 +156,9 @@ def sanitize_apk(target_apk, input_apk, keystore_path):
         run_apk_tool([
             apksigner, 'sign',
             '--ks', keystore_path,
-            '--ks-pass', 'pass:pixelboard',
-            '--key-pass', 'pass:pixelboard',
-            '--ks-key-alias', 'pixelboard',
+            '--ks-pass', 'pass:' + os.environ['PIXELBOARD_STORE_PASSWORD'],
+            '--key-pass', 'pass:' + os.environ['PIXELBOARD_KEY_PASSWORD'],
+            '--ks-key-alias', os.environ['PIXELBOARD_KEYSTORE_ALIAS'],
             '--v2-signing-enabled', 'true',
             '--v3-signing-enabled', 'true',
             '--out', signed_apk,

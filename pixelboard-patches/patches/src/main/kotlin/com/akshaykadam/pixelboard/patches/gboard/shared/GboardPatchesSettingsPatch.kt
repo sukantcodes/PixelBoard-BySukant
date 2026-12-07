@@ -1,8 +1,9 @@
 /**
  * PixelBoard - Gboard Enhancement Mod
  *
- * Maintained and customized by Akshay Kadam (@Akshayykadam)
- * Repository: https://github.com/Akshayykadam/PixelBoard
+ * Fork customization maintained by Sukant Codes (@sukantcodes)
+ * Upstream PixelBoard project by Akshay Kadam: https://github.com/Akshayykadam/PixelBoard
+ * Customized repository: https://github.com/sukantcodes/PixelBoard-BySukant
  * Licensed under the GNU General Public License v3.0 (GPLv3)
  */
 package com.akshaykadam.pixelboard.patches.gboard.shared
@@ -306,7 +307,7 @@ internal fun applyGboardPatchesSettings(
             ?: document.createElement("intent").also { createdIntent ->
                 updatesEntry.appendChild(createdIntent)
             }
-        updatesIntent.setAndroidAttribute("action", "com.akshaykadam.pixelboard.action.UPDATES")
+        updatesIntent.setAndroidAttribute("action", "com.sukantcodes.pixelboard.action.UPDATES")
         updatesIntent.setAndroidAttribute("targetPackage", packageName)
         updatesIntent.setAndroidAttribute("targetClass", GBOARD_PATCHES_SETTINGS_ACTIVITY_CLASS)
 
@@ -330,7 +331,7 @@ internal fun applyGboardPatchesSettings(
             ?: document.createElement("intent").also { createdIntent ->
                 shareEntry.appendChild(createdIntent)
             }
-        shareIntent.setAndroidAttribute("action", "com.akshaykadam.pixelboard.action.SHARE")
+        shareIntent.setAndroidAttribute("action", "com.sukantcodes.pixelboard.action.SHARE")
         shareIntent.setAndroidAttribute("targetPackage", packageName)
         shareIntent.setAndroidAttribute("targetClass", GBOARD_PATCHES_SETTINGS_ACTIVITY_CLASS)
 
@@ -638,9 +639,9 @@ internal fun Element.setAndroidAttribute(localName: String, value: String) {
     }
 }
 
-internal const val PIXELBOARD_SETTINGS_TITLE = "PixelBoard Settings"
-internal const val PIXELBOARD_SPELL_CHECKER_LABEL = "PixelBoard Spell Checker"
-internal const val PIXELBOARD_SPELL_CHECKER_SETTINGS_LABEL = "PixelBoard Spell Checker Settings"
+internal const val PIXELBOARD_SETTINGS_TITLE = "PixelBoard By Sukant Settings"
+internal const val PIXELBOARD_SPELL_CHECKER_LABEL = "PixelBoard By Sukant Spell Checker"
+internal const val PIXELBOARD_SPELL_CHECKER_SETTINGS_LABEL = "PixelBoard By Sukant Spell Checker Settings"
 internal const val GBOARD_SETTINGS_ACTIVITY_CLASS =
     "com.google.android.apps.inputmethod.latin.preference.SettingsActivity"
 internal const val GBOARD_SPELL_CHECKER_SERVICE_CLASS =

@@ -1,8 +1,9 @@
 /**
  * PixelBoard - Gboard Enhancement Mod
  *
- * Maintained and customized by Akshay Kadam (@Akshayykadam)
- * Repository: https://github.com/Akshayykadam/PixelBoard
+ * Fork customization maintained by Sukant Codes (@sukantcodes)
+ * Upstream PixelBoard project by Akshay Kadam: https://github.com/Akshayykadam/PixelBoard
+ * Customized repository: https://github.com/sukantcodes/PixelBoard-BySukant
  * Licensed under the GNU General Public License v3.0 (GPLv3)
  */
 package com.akshaykadam.pixelboard.patches.gboard.features.packagerename

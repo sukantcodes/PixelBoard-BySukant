@@ -1,4 +1,4 @@
-# 🎹 PixelBoard Patch Source
+# 🎹 PixelBoard By Sukant — Patch Source
 
 <div align="center">
 
@@ -24,18 +24,20 @@
     <img src="https://img.shields.io/badge/🌐_Stock_Base_APK-APKMirror_(v18.8.3)-FF6F00?style=for-the-badge&logo=google&logoColor=white" height="40" alt="Download stock Gboard 18.8.3 arm64-v8a from APKMirror"/>
   </a>
   &nbsp;&nbsp;
-  <a href="https://github.com/Akshayykadam/PixelBoard/releases/download/1.3.9/patches-1.3.9.mpp">
+  <a href="https://raw.githubusercontent.com/sukantcodes/PixelBoard-BySukant/showcase/1.3.9-baseline/patches/patches-1.3.9.mpp">
     <img src="https://img.shields.io/badge/📦_Download_Patch_Bundle-patches--1.3.9.mpp_(1.9_MB)-2979FF?style=for-the-badge&logo=android&logoColor=white" height="40" alt="Download PixelBoard Patch Bundle"/>
   </a>
 </p>
 
-[**⬇️ Direct Download Stable APK (v1.3.9)**](https://github.com/Akshayykadam/PixelBoard/releases/download/1.3.9/PixelBoard-1.3.9.apk) • [**🌐 Stock Gboard 18.8.3 (APKMirror)**](https://www.apkmirror.com/apk/google-inc/gboard/gboard-the-google-keyboard-18-8-3-1022711984-release/gboard-the-google-keyboard-18-8-3-1022711984-release-arm64-v8a-android-apk-download/) • [**📦 Patch Bundle (.mpp)**](https://github.com/Akshayykadam/PixelBoard/raw/main/patches/PixelBoard.mpp) • [**📦 Versioned Patch (v1.3.9)**](https://github.com/Akshayykadam/PixelBoard/releases/download/1.3.9/patches-1.3.9.mpp) • [**📦 GitHub Releases**](https://github.com/Akshayykadam/PixelBoard/releases)
+[**⬇️ Upstream Stable APK (v1.3.9)**](https://github.com/Akshayykadam/PixelBoard/releases/download/1.3.9/PixelBoard-1.3.9.apk) • [**🌐 Stock Gboard 18.8.3 (APKMirror)**](https://www.apkmirror.com/apk/google-inc/gboard/gboard-the-google-keyboard-18-8-3-1022711984-release/gboard-the-google-keyboard-18-8-3-1022711984-release-arm64-v8a-android-apk-download/) • [**📦 Patch Bundle (.mpp)**](https://raw.githubusercontent.com/sukantcodes/PixelBoard-BySukant/showcase/1.3.9-baseline/patches/PixelBoard.mpp) • [**📦 Versioned Patch (v1.3.9)**](https://raw.githubusercontent.com/sukantcodes/PixelBoard-BySukant/showcase/1.3.9-baseline/patches/patches-1.3.9.mpp) • [**📦 GitHub Releases**](https://github.com/Akshayykadam/PixelBoard/releases)
 
 ---
 
 </div>
 
 ## Overview
+
+> This fork's custom APK is built from this repository and signed with the private Sukant Codes release key. The stable APK link above is the original upstream build by Akshay Kadam, not the By Sukant build.
 
 This repository contains the patch definitions and extension bytecode for **PixelBoard**, specifically configured for:
 - **Gemini Rambler Voice Dictation**: Speech cleanup, sentence restructuring, auto-punctuation, Gboard 18.5.3/18.4.1 obfuscated selector hooks, standalone out-of-the-box initialization (`enable_jetson = true`), and idle battery drain fix.
@@ -55,8 +57,8 @@ This repository contains the patch definitions and extension bytecode for **Pixe
 - **Standalone Installation**: PixelBoard uses its own package ID and signing certificate so it can coexist with stock Gboard.
 - **TalkBack & Screen Reader Accessibility**: Settings rows read as single controls with correct role and state, focus preserved across screen rebuilds, heading navigation, spoken warnings, and restart announcements (#65, #66, #67).
 
-- **App Label**: `PixelBoard`
-- **Package ID**: `com.akshaykadam.pixelboard`
+- **App Label**: `PixelBoard By Sukant`
+- **Package ID**: `com.sukantcodes.pixelboard`
 - **Target App**: Google Keyboard (Gboard), including `18.6.3.1002251336-release-arm64-v8a`, `18.6.10.1002251336-release-arm64-v8a`, and `18.8.3.1022711984-release-arm64-v8a`.
 
 > [!IMPORTANT]
@@ -88,9 +90,10 @@ Run tests to verify all patch contracts and bytecode transformations:
 
 ## Author & Maintainer
 
-**Akshay Kadam**
-- GitHub: [@Akshayykadam](https://github.com/Akshayykadam)
-- Repository: [PixelBoard](https://github.com/Akshayykadam/PixelBoard)
+**Sukant Codes**
+- GitHub: [@sukantcodes](https://github.com/sukantcodes)
+- Customized repository: [PixelBoard By Sukant](https://github.com/sukantcodes/PixelBoard-BySukant)
+- Upstream project: [PixelBoard by Akshay Kadam](https://github.com/Akshayykadam/PixelBoard)
 
 ---
 
