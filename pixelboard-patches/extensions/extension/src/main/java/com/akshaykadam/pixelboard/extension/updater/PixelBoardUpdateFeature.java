@@ -241,7 +241,7 @@ public final class PixelBoardUpdateFeature implements GboardPatchesSettingsContr
         } else {
             changelogRelease = new ReleaseInfo(
                     installedVersion,
-                    "PixelBoard v" + installedVersion,
+                    "PixelBoard By Sukant v" + installedVersion,
                     getDefaultChangelog(),
                     "",
                     PixelBoardUpdateManager.GITHUB_REPO_RELEASES_WEB,
@@ -281,7 +281,7 @@ public final class PixelBoardUpdateFeature implements GboardPatchesSettingsContr
                 () -> PixelBoardUpdateManager.openReleasePage(context, finalRel.getHtmlUrl())));
 
         if (!changelogRows.isEmpty()) {
-            String sectionTitle = "PixelBoard v" + changelogRelease.getVersion();
+            String sectionTitle = "PixelBoard By Sukant v" + changelogRelease.getVersion();
             String sectionDesc = (status == PixelBoardUpdateManager.Status.UPDATE_AVAILABLE)
                     ? "Highlights and improvements in the upcoming update"
                     : "Highlights and key improvements in this release";
@@ -334,8 +334,18 @@ public final class PixelBoardUpdateFeature implements GboardPatchesSettingsContr
                 true));
         infoRows.add(new GboardPatchesSettingsContract.DetailRow(
                 "Author",
-                "Akshay Kadam (@Akshayykadam)",
+                "Sukant Codes (@sukantcodes)",
                 true));
+        infoRows.add(new GboardPatchesSettingsContract.NavigationRow(
+                "GitHub Profile",
+                "github.com/sukantcodes",
+                true,
+                () -> PixelBoardUpdateManager.openReleasePage(context, "https://github.com/sukantcodes")));
+        infoRows.add(new GboardPatchesSettingsContract.NavigationRow(
+                "Source Repository",
+                "github.com/sukantcodes/PixelBoard-BySukant",
+                true,
+                () -> PixelBoardUpdateManager.openReleasePage(context, "https://github.com/sukantcodes/PixelBoard-BySukant")));
 
         sections.add(new GboardPatchesSettingsContract.Section(
                 GboardSettingsText.get(context, R.string.gboard_patches_update_section_info),
