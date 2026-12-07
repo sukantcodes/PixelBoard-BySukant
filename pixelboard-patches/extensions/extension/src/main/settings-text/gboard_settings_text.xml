@@ -1183,6 +1183,14 @@
         <translation locale="en">Check for new releases when opening PixelBoard settings</translation>
         <translation locale="ar">التحقق من الإصدارات الجديدة عند فتح إعدادات PixelBoard</translation>
     </string>
+    <string name="gboard_patches_update_pref_autodownload_title">
+        <translation locale="en">Automatically download updates</translation>
+        <translation locale="ar">تنزيل التحديثات تلقائياً</translation>
+    </string>
+    <string name="gboard_patches_update_pref_autodownload_summary">
+        <translation locale="en">Download new APK releases automatically after an update is found. Android will ask before installing.</translation>
+        <translation locale="ar">تنزيل ملفات APK الجديدة تلقائياً بعد العثور على تحديث. سيطلب Android التأكيد قبل التثبيت.</translation>
+    </string>
     <string name="gboard_patches_update_section_preferences">
         <translation locale="en">Preferences</translation>
         <translation locale="ar">التفضيلات</translation>
