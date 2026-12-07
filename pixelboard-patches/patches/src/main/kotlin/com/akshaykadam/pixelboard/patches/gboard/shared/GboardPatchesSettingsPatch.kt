@@ -307,7 +307,7 @@ internal fun applyGboardPatchesSettings(
             ?: document.createElement("intent").also { createdIntent ->
                 updatesEntry.appendChild(createdIntent)
             }
-        updatesIntent.setAndroidAttribute("action", "com.akshaykadam.pixelboard.action.UPDATES")
+        updatesIntent.setAndroidAttribute("action", "$packageName.action.UPDATES")
         updatesIntent.setAndroidAttribute("targetPackage", packageName)
         updatesIntent.setAndroidAttribute("targetClass", GBOARD_PATCHES_SETTINGS_ACTIVITY_CLASS)
 
