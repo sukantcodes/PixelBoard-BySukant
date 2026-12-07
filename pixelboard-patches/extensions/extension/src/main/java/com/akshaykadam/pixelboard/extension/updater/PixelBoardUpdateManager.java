@@ -51,6 +51,8 @@ public final class PixelBoardUpdateManager {
 
     private static final String PREF_NAME = "pixelboard_updates";
     private static final String PREF_KEY_AUTO_CHECK = "auto_check_updates";
+    private static final String PREF_KEY_AUTO_DOWNLOAD = "auto_download_updates";
+    private static final String PREF_KEY_AUTO_DOWNLOAD_VERSION = "auto_downloaded_version";
     private static final String PREF_KEY_LAST_CHECK_TIME = "last_check_timestamp";
     private static final String PREF_KEY_CACHED_VERSION = "cached_version";
     private static final String PREF_KEY_CACHED_TITLE = "cached_title";
@@ -175,6 +177,38 @@ public final class PixelBoardUpdateManager {
         SharedPreferences prefs = preferences(context);
         if (prefs != null) {
             prefs.edit().putBoolean(PREF_KEY_AUTO_CHECK, enabled).apply();
+        }
+    }
+
+    /** Automatic APK downloads are enabled by default; Android still requires install confirmation. */
+    public static boolean isAutoDownloadEnabled(Context context) {
+        SharedPreferences prefs = preferences(context);
+        return prefs == null || prefs.getBoolean(PREF_KEY_AUTO_DOWNLOAD, true);
+    }
+
+    public static void setAutoDownloadEnabled(Context context, boolean enabled) {
+        SharedPreferences prefs = preferences(context);
+        if (prefs != null) {
+            prefs.edit().putBoolean(PREF_KEY_AUTO_DOWNLOAD, enabled).apply();
+        }
+    }
+
+    /**
+     * Records a release before starting its automatic download so repeated settings visits
+     * cannot enqueue duplicate downloads for the same version.
+     */
+    public static boolean markAutoDownloadStarted(Context context, String version) {
+        SharedPreferences prefs = preferences(context);
+        if (prefs == null || version == null || version.trim().isEmpty()) {
+            return false;
+        }
+        String normalized = ReleaseInfo.cleanVersion(version);
+        synchronized (PixelBoardUpdateManager.class) {
+            if (normalized.equals(prefs.getString(PREF_KEY_AUTO_DOWNLOAD_VERSION, ""))) {
+                return false;
+            }
+            prefs.edit().putString(PREF_KEY_AUTO_DOWNLOAD_VERSION, normalized).apply();
+            return true;
         }
     }
 
