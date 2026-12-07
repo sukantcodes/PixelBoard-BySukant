@@ -145,18 +145,22 @@ jobs:
           test -n "$PACKAGE"
           test "$PACKAGE" != "com.google.android.inputmethod.latin"
           test -n "$VERSION"
-          EXPECTED_VERSION="1.4.${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT}"
-          test "$VERSION" = "$EXPECTED_VERSION" || { echo "APK version $VERSION does not match expected release version $EXPECTED_VERSION"; exit 1; }
+          BASE_VERSION=$("$AAPT" dump badging input/base.apk | sed -n "s/^package:.*versionName='\\([^']*\\)'.*/\\1/p" | head -n 1)
+          test -n "$BASE_VERSION"
+          test "$VERSION" = "$BASE_VERSION" || { echo "APK version $VERSION does not match source APK version $BASE_VERSION"; exit 1; }
+          printf '%s' "$VERSION" > output/apk-version.txt
           echo "package=$PACKAGE" >> "$GITHUB_OUTPUT"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "Verified package: $PACKAGE"
-          echo "Verified version: $VERSION"
+          echo "Verified source APK version: $VERSION"
           echo "Verified signing certificate continuity."
       - name: Upload verified APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: PixelBoard-APK-${{ steps.verify.outputs.version }}
-          path: output/PixelBoard.apk
+          path: |
+            output/PixelBoard.apk
+            output/apk-version.txt
           if-no-files-found: error
           retention-days: 30
 
@@ -177,8 +181,9 @@ jobs:
       - name: Determine release version
         id: release
         run: |
-          VERSION="1.4.${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT}"
-          test -n "$VERSION"
+          APK_VERSION="$(cat release-assets/apk-version.txt)"
+          test -n "$APK_VERSION"
+          VERSION="${APK_VERSION}.${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT}"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
       - name: Create GitHub Release with APK
         env:
