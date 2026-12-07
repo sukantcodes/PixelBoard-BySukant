@@ -42,6 +42,11 @@ jobs:
         uses: android-actions/setup-android@v4
       - name: Grant execute permission for gradlew
         run: chmod +x pixelboard-patches/gradlew
+      - name: Set unique release version for this successful build
+        run: |
+          VERSION="1.4.${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT}"
+          sed -i -E "s/^version[[:space:]]*=.*/version = ${VERSION}/" pixelboard-patches/gradle.properties
+          grep -E "^version[[:space:]]*=" pixelboard-patches/gradle.properties
       - name: Run Unit Tests
         run: |
           cd pixelboard-patches
@@ -146,6 +151,8 @@ jobs:
           test -n "$PACKAGE"
           test "$PACKAGE" != "com.google.android.inputmethod.latin"
           test -n "$VERSION"
+          EXPECTED_VERSION="1.4.${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT}"
+          test "$VERSION" = "$EXPECTED_VERSION" || { echo "APK version $VERSION does not match expected release version $EXPECTED_VERSION"; exit 1; }
           echo "package=$PACKAGE" >> "$GITHUB_OUTPUT"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "Verified package: $PACKAGE"
@@ -163,7 +170,7 @@ jobs:
     name: Publish Verified APK Release
     runs-on: ubuntu-latest
     needs: [test, build_apk]
-    if: github.event_name == 'workflow_dispatch' && inputs.publish_release == true
+    if: ${{ success() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
     steps:
       - name: Checkout Source Code
         uses: actions/checkout@v4
@@ -176,7 +183,7 @@ jobs:
       - name: Determine release version
         id: release
         run: |
-          VERSION=$(grep -E "^version[[:space:]]*=" pixelboard-patches/gradle.properties | cut -d'=' -f2 | tr -d ' ')
+          VERSION="1.4.${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT}"
           test -n "$VERSION"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
       - name: Create GitHub Release with APK
@@ -192,4 +199,4 @@ jobs:
           gh release create "$TAG" release-assets/PixelBoard.apk \
             --repo sukantcodes/PixelBoard-BySukant \
             --title "PixelBoard By Sukant v${{ steps.release.outputs.version }}" \
-            --notes "Verified PixelBoard APK release. Built from feature/sukant-updates-branding after tests, package validation, and signing-certificate verification."
+            --notes "Automatically published after successful tests, patch compilation, APK build, package validation, and signing-certificate verification. Build ${GITHUB_RUN_NUMBER}, attempt ${GITHUB_RUN_ATTEMPT}, commit ${GITHUB_SHA}."
