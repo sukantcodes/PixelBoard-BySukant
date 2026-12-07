@@ -1,8 +1,9 @@
 /**
  * PixelBoard - Gboard Enhancement Mod
  *
- * Maintained and customized by Akshay Kadam (@Akshayykadam)
- * Repository: https://github.com/Akshayykadam/PixelBoard
+ * Fork customization maintained by Sukant Codes (@sukantcodes)
+ * Upstream PixelBoard project by Akshay Kadam: https://github.com/Akshayykadam/PixelBoard
+ * Customized repository: https://github.com/sukantcodes/PixelBoard-BySukant
  * Based on upstream Gboard patch framework by Jason Wu (@jasonwu1994)
  * Licensed under the GNU General Public License v3.0 (GPLv3)
  */
@@ -106,7 +107,7 @@ val gboardSignatureBypassPatch = gboardPublicResourcePatch(
 val gboardPackageRenamePatch = gboardPublicResourcePatch(
     featureId = "package_rename",
     name = "Package Rename",
-    description = "Rename the package to com.akshaykadam.pixelboard and allow " +
+    description = "Rename the package to com.sukantcodes.pixelboard and allow " +
         "a custom app name so it can be installed alongside the official Gboard.",
     default = true
 ) {
@@ -114,8 +115,9 @@ val gboardPackageRenamePatch = gboardPublicResourcePatch(
 
     val appDisplayName = stringOption(
         key = "app_display_name",
-        default = "PixelBoard",
+        default = "PixelBoard By Sukant",
         values = linkedMapOf(
+            "PixelBoard By Sukant" to "PixelBoard By Sukant",
             "PixelBoard" to "PixelBoard",
             "Gboard" to "Gboard",
             "Gboard Dev" to "Gboard Dev",

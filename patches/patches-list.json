@@ -58,7 +58,7 @@
     },
     {
       "name": "Package Rename",
-      "description": "Rename the package to com.akshaykadam.pixelboard and allow a custom app name so it can be installed alongside the official Gboard.",
+      "description": "Rename the package to com.sukantcodes.pixelboard and allow a custom app name so it can be installed alongside the official Gboard.",
       "use": true,
       "dependencies": [],
       "compatiblePackages": {
@@ -80,8 +80,9 @@
           "description": "",
           "required": true,
           "type": "kotlin.String",
-          "default": "PixelBoard",
+          "default": "PixelBoard By Sukant",
           "values": {
+            "PixelBoard By Sukant": "PixelBoard By Sukant",
             "PixelBoard": "PixelBoard",
             "Gboard": "Gboard",
             "Gboard Dev": "Gboard Dev",

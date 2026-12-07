@@ -1,8 +1,8 @@
 <div align="center">
 
-# PixelBoard
+# PixelBoard By Sukant
 
-**Supercharged Gboard Mod featuring Google Pixel 11 series's Rambler Voice Typing & AI Writing Assistant [No Root].**
+**A Sukant Codes customization of PixelBoard, featuring Rambler Voice Typing and AI Writing Assistant [No Root].**
 
 <p>
   <a href="https://github.com/Akshayykadam/PixelBoard/releases/tag/1.3.9">
@@ -21,7 +21,7 @@
     <img src="https://img.shields.io/badge/⚡_1--Click_Download_(APK)-v1.3.9_(83_MB)-00C853?style=for-the-badge&logo=android&logoColor=white" height="44" alt="Download Ready-to-Install APK"/>
   </a>
   &nbsp;&nbsp;
-  <a href="https://github.com/Akshayykadam/PixelBoard/releases/download/1.3.9/patches-1.3.9.mpp">
+  <a href="https://raw.githubusercontent.com/sukantcodes/PixelBoard-BySukant/showcase/1.3.9-baseline/patches/patches-1.3.9.mpp">
     <img src="https://img.shields.io/badge/📦_Morphe_Patch_(.mpp)-v1.3.9_(1.9_MB)-2979FF?style=for-the-badge&logo=android&logoColor=white" height="44" alt="Download Morphe Patch Bundle"/>
   </a>
 </p>
@@ -31,6 +31,10 @@
 ---
 
 ## Overview
+
+> **Fork identity:** PixelBoard By Sukant · Android package: `com.sukantcodes.pixelboard` · Maintained by Sukant Codes. This repository does not claim ownership of Google Gboard or upstream PixelBoard contributions. The original GPL-3.0 license and upstream credits are retained.
+>
+> The upstream release links below refer to Akshay Kadam's original PixelBoard release, not a release signed by Sukant Codes. The custom build must be compiled and signed with the private release key for this fork.
 
 Your favourite Google keyboard, reimagined with smarter features, a cleaner look, and none of the unnecessary bloat.
 
@@ -55,13 +59,13 @@ Enjoy a fresh Material 3 Expressive design, rounded keys, Google Sans Flex typog
 
 - **Gemini "Rambler" Natural Voice Typing**: Speaks naturally by filtering out stutters and filler words (*"um"*, *"ah"*), auto-corrects self-corrections on the fly, auto-punctuates sentences, supports in-draft voice edits on Gboard 18.6.10/18.8.3, includes a keyboard menu **Verbatim Dictation** toggle, and features an ergonomically minimizable voice toolbar.
 - **In-Line AI Writing Assistant**: One-tap proofreading, grammar fixes via interactive suggestion chips, quick tone rewrite (*Professional*, *Casual*, *Concise*, *Emotive*), and free-cursor lock mode across every application.
-- **In-App Updater & Direct APK Sharing**: The signed PixelBoard APK can check for releases, show changelogs, download updates from Settings, and share the PixelBoard APK directly.
+- **In-App Updates**: The upstream project includes an updater. It is intentionally omitted from this custom-signed fork until its certificate verifier and release pipeline are migrated to the new signing identity.
 - **Extended Clipboard Retention & Quick Clear**: Customizable retention duration (1 hour, 24 hours, 7 days, 30 days, or Never) with recent unpinned history expanded to 100 clips, quick clear-unpinned / clear-all buttons, floating screenshot chips, and local clipboard history updates on Samsung One UI and Vivo.
 - **Modern Spell Checker & Grammar Chips**: Interactive clickable suggestion chips, grammar checks, and native red squiggly underlines on misspelled words across all apps.
 - **Scan Text (Camera OCR)**: Direct camera viewfinder tool in the toolbar to capture and extract text directly at your cursor from real-world documents.
 - **Material 3 Expressive Styling**: Pill-shaped rounded keycaps (Belka UI), rounded top corners, sunburst toolbar buttons, floating voice toolbar styling with larger menu & Rambler icon backgrounds, Google Sans Flex variable typography, and restored vibrant emoji scaling with dedicated emoji tabs.
 - **Proactive Suggestion Strip Undo**: 1-tap Undo button right in the suggestion strip to instantly reverse unwanted autocorrections or accidental text deletions.
-- **Side-by-Side Coexistence & Phenotype Baseline**: Installs as an independent package (`com.akshaykadam.pixelboard`) alongside stock Gboard with restored Phenotype baseline flags even when GMS sync is unavailable.
+- **Side-by-Side Coexistence & Phenotype Baseline**: Installs as an independent package (`com.sukantcodes.pixelboard`) alongside stock Gboard with restored Phenotype baseline flags even when GMS sync is unavailable.
 
 > [!NOTE]
 > **Google Pixel Device Support**: Advanced on-device inference (**Private AICore / Astrea**) is available **only on Google Pixel devices**. Core **Rambler Natural Voice Typing**, **AI Writing Assistant**, proofreading, and tone rewrite work across all Android devices.
@@ -127,9 +131,15 @@ PixelBoard features a clean, minimal preference screen modeled directly after th
 - **Multilingual Support**: Fully localized in 20+ languages matching your device's system locale.
 - **Toolbar Restart Button (`↻`)**: Optional one-tap process reload utility in the toolbar if you ever want to force a refresh, though all settings and toggles apply automatically in real time without restarts.
 - **Cleaned Preferences**: Promotional bloatware ("Rate Gboard" and "Help & feedback") has been completely removed.
-- **Custom Attribution**: Dedicated credit footer (*Akshay Kadam*).
+- **Custom Attribution**: Dedicated credit footer (*Sukant Codes*).
 
 ---
+
+## Release signing identity
+
+The first local build creates a dedicated release keystore at `tools/patcher-data/pixelboard-by-sukant-release.keystore` and prompts for private passwords. Keep an offline backup of this file and its alias/passwords. Every future release must use the same keystore; losing it means Android will reject updates signed with a replacement key. The keystore is gitignored and must never be committed or shared.
+
+Run `./build.sh --rebuild input/gboard.apk` to compile the customized patch bundle and build the APK. The custom build currently excludes the upstream certificate-pinned updater until a separate updater trust configuration is implemented.
 
 ## Installation Guide
 
@@ -151,7 +161,7 @@ adb shell am force-stop com.akshaykadam.pixelboard
 You can patch your stock Gboard APK directly on your phone using **Morphe Manager**:
 1. Install **Morphe Manager** on your Android device.
 2. Get the two required files:
-   - **Patch Bundle**: [**PixelBoard.mpp**](https://github.com/Akshayykadam/PixelBoard/raw/main/patches/PixelBoard.mpp) (or versioned [**patches-1.3.9.mpp**](https://github.com/Akshayykadam/PixelBoard/releases/download/1.3.9/patches-1.3.9.mpp))
+   - **Patch Bundle**: [**PixelBoard.mpp**](https://raw.githubusercontent.com/sukantcodes/PixelBoard-BySukant/showcase/1.3.9-baseline/patches/PixelBoard.mpp) (or versioned [**patches-1.3.9.mpp**](https://github.com/Akshayykadam/PixelBoard/releases/download/1.3.9/patches-1.3.9.mpp))
    - **Stock Base APK**: Download the official base bundle from [**APKMirror (Gboard 18.8.3 arm64-v8a)**](https://www.apkmirror.com/apk/google-inc/gboard/gboard-the-google-keyboard-18-8-3-1022711984-release/gboard-the-google-keyboard-18-8-3-1022711984-release-arm64-v8a-android-apk-download/).
 3. Load `PixelBoard.mpp` (or `patches-1.3.9.mpp`) as the patch source in Morphe Manager.
 4. When Morphe offers to find the APK, choose **No, I already have it** (or select **Storage**) and pick the downloaded APKMirror `.apkm` or standalone `.apk`. Morphe verifies the original signature and merges splits when needed.
@@ -175,7 +185,7 @@ For local builds without an explicit file argument, `./build.sh` checks `input/g
 > [!TIP]
 > You can also add PixelBoard as a custom auto-updating patch source in Morphe Manager by adding:
 > ```text
-> https://raw.githubusercontent.com/Akshayykadam/PixelBoard/main/patches-bundle.json
+> https://raw.githubusercontent.com/sukantcodes/PixelBoard-BySukant/showcase/1.3.9-baseline/patches-bundle.json
 > ```
 
 ---
@@ -226,9 +236,12 @@ GBoardMod/
 
 ## Developer & Maintainer
 
-**Akshay Kadam**
-- GitHub: [@Akshayykadam](https://github.com/Akshayykadam)
-- Project Repository: [PixelBoard](https://github.com/Akshayykadam/PixelBoard)
+**Sukant Codes**
+- GitHub: [@sukantcodes](https://github.com/sukantcodes)
+- Customized repository: [PixelBoard By Sukant](https://github.com/sukantcodes/PixelBoard-BySukant)
+- Upstream project: [PixelBoard by Akshay Kadam](https://github.com/Akshayykadam/PixelBoard)
+
+This is a customized fork. Upstream authors and contributors remain credited in the acknowledgements, and the original GPL-3.0 license is retained.
 
 ---
 

@@ -4,10 +4,10 @@ import com.akshaykadam.pixelboard.patches.gboard.shared.generated.GboardTargetAd
 
 internal object Constants {
     const val GBOARD_PACKAGE_NAME = "com.google.android.inputmethod.latin"
-    const val GBOARD_PATCHED_PACKAGE_NAME = "com.akshaykadam.pixelboard"
-    const val GBOARD_PATCH_AUTHOR = "Akshay Kadam"
-    const val GBOARD_PATCH_AUTHOR_URL = "https://github.com/Akshayykadam"
-    const val GBOARD_PATCH_REPOSITORY_URL = "https://github.com/Akshayykadam/PixelBoard"
+    const val GBOARD_PATCHED_PACKAGE_NAME = "com.sukantcodes.pixelboard"
+    const val GBOARD_PATCH_AUTHOR = "Sukant Codes"
+    const val GBOARD_PATCH_AUTHOR_URL = "https://github.com/sukantcodes"
+    const val GBOARD_PATCH_REPOSITORY_URL = "https://github.com/sukantcodes/PixelBoard-BySukant"
     const val GBOARD_18610_RELEASE = "18.6.10.1002251336-release-arm64-v8a"
     const val GBOARD_1883_RELEASE = "18.8.3.1022711984-release-arm64-v8a"
     val GBOARD_PATCH_VERSION = PatchBuildInfo.VERSION

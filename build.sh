@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# PixelBoard - Build & Patch Automation Script
-# Maintainer: Akshay Kadam (@Akshayykadam)
-# Repository: https://github.com/Akshayykadam/PixelBoard
+# PixelBoard By Sukant - Build & Patch Automation Script
+# Maintainer: Sukant Codes (@sukantcodes)
+# Upstream project: https://github.com/Akshayykadam/PixelBoard
 # ==============================================================================
 
 set -euo pipefail
@@ -99,19 +99,60 @@ echo "=== 🔨 Applying Patches to $INPUT_APK ==="
 mkdir -p output
 mkdir -p tools/patcher-data
 
-KEYSTORE_PATH="tools/patcher-data/pixelboard.keystore"
+# A dedicated, local-only signing identity for PixelBoard By Sukant.
+# Never commit or share this keystore or its passwords. tools/patcher-data is gitignored.
+KEYSTORE_PATH="${PIXELBOARD_KEYSTORE_PATH:-tools/patcher-data/pixelboard-by-sukant-release.keystore}"
+KEY_ALIAS="${PIXELBOARD_KEYSTORE_ALIAS:-pixelboard-by-sukant}"
+SIGNER_NAME="${PIXELBOARD_SIGNER_NAME:-Sukant Codes}"
+KEYTOOL_BIN="$(dirname "$JAVA_BIN")/keytool"
+if [[ ! -x "$KEYTOOL_BIN" ]]; then
+    KEYTOOL_BIN="$(command -v keytool || true)"
+fi
+if [[ -z "$KEYTOOL_BIN" || ! -x "$KEYTOOL_BIN" ]]; then
+    echo "❌ keytool is required to create or inspect the release keystore."
+    exit 1
+fi
+
+if [[ -z "${PIXELBOARD_STORE_PASSWORD:-}" ]]; then
+    if [[ ! -t 0 ]]; then
+        echo "❌ Set PIXELBOARD_STORE_PASSWORD in non-interactive builds."
+        exit 1
+    fi
+    read -rsp "Create/enter your release keystore password: " PIXELBOARD_STORE_PASSWORD
+    echo
+    read -rsp "Confirm keystore password: " STORE_PASSWORD_CONFIRM
+    echo
+    if [[ "$PIXELBOARD_STORE_PASSWORD" != "$STORE_PASSWORD_CONFIRM" ]]; then
+        echo "❌ Keystore passwords do not match."
+        exit 1
+    fi
+fi
+if [[ -z "${PIXELBOARD_KEY_PASSWORD:-}" ]]; then
+    if [[ ! -t 0 ]]; then
+        echo "❌ Set PIXELBOARD_KEY_PASSWORD in non-interactive builds."
+        exit 1
+    fi
+    read -rsp "Create/enter your private-key password: " PIXELBOARD_KEY_PASSWORD
+    echo
+fi
+export PIXELBOARD_STORE_PASSWORD PIXELBOARD_KEY_PASSWORD PIXELBOARD_KEYSTORE_ALIAS="$KEY_ALIAS"
+
 if [[ ! -f "$KEYSTORE_PATH" ]]; then
-    echo "🔑 Generating PixelBoard release keystore..."
-    keytool -genkeypair \
+    echo "🔑 Creating your private PixelBoard By Sukant release keystore..."
+    mkdir -p "$(dirname "$KEYSTORE_PATH")"
+    "$KEYTOOL_BIN" -genkeypair \
         -keystore "$KEYSTORE_PATH" \
-        -alias pixelboard \
+        -alias "$KEY_ALIAS" \
         -keyalg RSA \
         -keysize 2048 \
         -validity 10000 \
-        -storepass pixelboard \
-        -keypass pixelboard \
-        -dname "CN=PixelBoard, OU=PixelBoard, O=PixelBoard, L=Unknown, ST=Unknown, C=US" \
-        >/dev/null 2>&1
+        -storepass "$PIXELBOARD_STORE_PASSWORD" \
+        -keypass "$PIXELBOARD_KEY_PASSWORD" \
+        -dname "CN=Sukant Codes, OU=PixelBoard By Sukant, O=Sukant Codes, L=Unknown, ST=Unknown, C=IN"
+    chmod 600 "$KEYSTORE_PATH"
+else
+    "$KEYTOOL_BIN" -list -keystore "$KEYSTORE_PATH" -alias "$KEY_ALIAS" \
+        -storepass "$PIXELBOARD_STORE_PASSWORD" >/dev/null
 fi
 
 BUILD_STAGE=$(mktemp -d "$SCRIPT_DIR/output/.pixelboard-build.XXXXXX")
@@ -136,8 +177,8 @@ if [[ "$INPUT_APK" == *.apkm ]]; then
 fi
 
 SIGNING_CERTIFICATE_SHA256=$(
-    "$(dirname "$JAVA_BIN")/keytool" -exportcert \
-        -keystore "$KEYSTORE_PATH" -alias pixelboard -storepass pixelboard |
+    "$KEYTOOL_BIN" -exportcert \
+        -keystore "$KEYSTORE_PATH" -alias "$KEY_ALIAS" -storepass "$PIXELBOARD_STORE_PASSWORD" |
         python3 -c 'import hashlib, sys; print(hashlib.sha256(sys.stdin.buffer.read()).hexdigest())'
 )
 python3 - options.json "$BUILD_STAGE/options.json" "$SIGNING_CERTIFICATE_SHA256" <<'PY'
@@ -155,22 +196,25 @@ with open(output, "w") as file:
     json.dump(profiles, file)
 PY
 
-# The updater downloads APKs signed with the PixelBoard release certificate.
+# The upstream updater is certificate-pinned to the original PixelBoard release key.
+# Keep it disabled for this fork until its update verifier is explicitly migrated to this key.
 PIXELBOARD_RELEASE_CERTIFICATE_SHA256="07e18f42ec4f5f179dd25b8efab17c992a1fabf7e2deb37e4c4972e9e830e63d"
 INCLUDE_UPDATER=false
 if [[ "$SIGNING_CERTIFICATE_SHA256" == "$PIXELBOARD_RELEASE_CERTIFICATE_SHA256" ]]; then
     INCLUDE_UPDATER=true
+else
+    echo "ℹ️ Updater omitted: this custom signing certificate is not the upstream pinned release certificate."
 fi
 
 "$JAVA_BIN" "-Dpixelboard.includeUpdater=$INCLUDE_UPDATER" -jar tools/patcher.jar patch \
     --patches="$MPP_PATH" \
     --options-file="$BUILD_STAGE/options.json" \
     --striplibs=arm64-v8a \
-    --signer="PixelBoard" \
+    --signer="$SIGNER_NAME" \
     --keystore="$KEYSTORE_PATH" \
-    --keystore-password=pixelboard \
-    --keystore-entry-alias=pixelboard \
-    --keystore-entry-password=pixelboard \
+    --keystore-password="$PIXELBOARD_STORE_PASSWORD" \
+    --keystore-entry-alias="$KEY_ALIAS" \
+    --keystore-entry-password="$PIXELBOARD_KEY_PASSWORD" \
     --temporary-files-path="tools/patcher-data/tmp" \
     -o="$BUILD_STAGE/PixelBoard.apk" \
     -r="$BUILD_STAGE/patching-result.json" \

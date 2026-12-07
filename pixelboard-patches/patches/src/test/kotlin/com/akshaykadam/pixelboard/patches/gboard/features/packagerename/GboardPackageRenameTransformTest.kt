@@ -703,8 +703,8 @@ class GboardPackageRenameTransformTest {
             val expectedActions = if (includeUpdater) {
                 listOf(
                     "android.intent.action.MAIN",
-                    "com.akshaykadam.pixelboard.action.UPDATES",
-                    "com.akshaykadam.pixelboard.action.SHARE",
+                    "com.sukantcodes.pixelboard.action.UPDATES",
+                    "com.sukantcodes.pixelboard.action.SHARE",
                 )
             } else {
                 listOf("android.intent.action.MAIN")
@@ -847,8 +847,8 @@ class GboardPackageRenameTransformTest {
 
     private companion object {
         const val SOURCE_PACKAGE = "com.google.android.inputmethod.latin"
-        const val FINAL_PACKAGE = "com.akshaykadam.pixelboard"
-        const val DOUBLE_PREFIX = "com.akshaykadam.com.akshaykadam.pixelboard"
+        const val FINAL_PACKAGE = "com.sukantcodes.pixelboard"
+        const val DOUBLE_PREFIX = "com.sukantcodes.com.sukantcodes.pixelboard"
         const val SETTINGS_ACTIVITY_CLASS =
             "com.akshaykadam.pixelboard.extension.settings.GboardPatchesSettingsActivity"
         const val SETTINGS_PROVIDER_CLASS =
