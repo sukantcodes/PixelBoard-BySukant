@@ -2,7 +2,7 @@
 
 # PixelBoard By Sukant
 
-**A Sukant Codes customization of PixelBoard, featuring Rambler Voice Typing and AI Writing Assistant [No Root].**
+**A DeveloperSukant customization of PixelBoard, featuring Rambler Voice Typing and AI Writing Assistant [No Root].**
 
 <p>
   <a href="https://github.com/sukantcodes/PixelBoard-BySukant/releases">
@@ -124,7 +124,7 @@ PixelBoard features a clean, minimal preference screen modeled directly after th
 - **Support All Keyboards**: Extends AI writing assistance beyond English to all keyboard layouts.
 - **Inference Backend Type**: On supported hardware, select between `GBOARD_SERVER`, `PRIVATE_INFERENCE_AICORE`, and `PRIVATE_INFERENCE_ASTREA`.
 - **Enable Advanced Voice Typing**: Unlocks the *Rambler* dictation engine in Voice typing settings.
-- **In-App Updates**: Checks this fork's GitHub Releases for PixelBoard By Sukant APK updates.
+- **In-App Updates**: Checks this repository's GitHub Releases for PixelBoard By Sukant APK updates.
 - **Expressive look**: Enable rounded keycaps, rounded top corners, and sunburst toolbar buttons.
 - **Multilingual Support**: Fully localized in 20+ languages matching your device's system locale.
 - **Toolbar Restart Button (`↻`)**: Optional one-tap process reload utility in the toolbar if you ever want to force a refresh, though all settings and toggles apply automatically in real time without restarts.
@@ -234,13 +234,13 @@ GBoardMod/
 
 ## Developer & Maintainer
 
-**Sukanta Bhattacharya**
+**DeveloperSukant**
 
 - **Developer identity:** `DeveloperSukant`
 - **GitHub username:** [@sukantcodes](https://github.com/sukantcodes)
 - **Repository:** [PixelBoard-BySukant](https://github.com/sukantcodes/PixelBoard-BySukant)
 
-PixelBoard By Sukant is maintained in this repository under the DeveloperSukant identity. Required third-party copyright, license, and source-code notices are preserved in the files where applicable.
+PixelBoard By Sukant is developed and maintained by DeveloperSukant. Required third-party copyright, license, and source-code notices are preserved in the files where applicable.
 
 ---
 
