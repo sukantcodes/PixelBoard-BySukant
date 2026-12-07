@@ -99,7 +99,7 @@ public final class PixelBoardQuickSnippetsFeature
                     "Snippet " + (i + 1),
                     preview,
                     true,
-                    () -> copySnippet(host, context, snippet)));
+                    () -> showSnippetActions(host, context, snippet)));
         }
 
         List<GboardPatchesSettingsContract.Section> sections =
@@ -141,6 +141,74 @@ public final class PixelBoardQuickSnippetsFeature
                 sections,
                 GboardPatchesSettingsContract.RefreshPolicy.none(),
                 GboardPatchesSettingsContract.PanelStyle.FLAT);
+    }
+
+    private static void showSnippetActions(
+            GboardPatchesSettingsContract.FeatureHost host,
+            Context context,
+            String snippet) {
+        GboardPatchesSettingsContract.showChoiceDialog(
+                host,
+                "Snippet actions",
+                new String[]{"Copy", "Edit", "Delete", "Cancel"},
+                new String[]{"copy", "edit", "delete", "cancel"},
+                "cancel",
+                null,
+                () -> { },
+                action -> {
+                    if ("copy".equals(action)) {
+                        copySnippet(host, context, snippet);
+                    } else if ("edit".equals(action)) {
+                        editSnippet(host, context, snippet);
+                    } else if ("delete".equals(action)) {
+                        deleteSnippet(host, context, snippet);
+                    }
+                });
+    }
+
+    private static void editSnippet(
+            GboardPatchesSettingsContract.FeatureHost host,
+            Context context,
+            String original) {
+        GboardPatchesSettingsContract.showTextInputDialog(
+                host, "Edit text snippet", "Update the saved text", original,
+                value -> {
+                    String cleaned = value == null ? "" : value.trim();
+                    if (cleaned.isEmpty() || cleaned.length() > MAX_LENGTH) {
+                        GboardPatchesSettingsContract.showMessage(host,
+                                "Snippet must contain 1 to 2,000 characters.");
+                        return;
+                    }
+                    List<String> snippets = readSnippets(context);
+                    int index = snippets.indexOf(original);
+                    if (index < 0) {
+                        GboardPatchesSettingsContract.showMessage(host,
+                                "This snippet no longer exists.");
+                        return;
+                    }
+                    snippets.set(index, cleaned);
+                    writeSnippets(context, snippets);
+                    GboardPatchesSettingsContract.refresh(host);
+                });
+    }
+
+    private static void deleteSnippet(
+            GboardPatchesSettingsContract.FeatureHost host,
+            Context context,
+            String snippet) {
+        GboardPatchesSettingsContract.showChoiceDialog(
+                host, "Delete this snippet?",
+                new String[]{"Cancel", "Delete"},
+                new String[]{"cancel", "delete"}, "cancel", null, () -> { },
+                action -> {
+                    if ("delete".equals(action)) {
+                        List<String> snippets = readSnippets(context);
+                        if (snippets.remove(snippet)) {
+                            writeSnippets(context, snippets);
+                            GboardPatchesSettingsContract.refresh(host);
+                        }
+                    }
+                });
     }
 
     private static void copySnippet(
