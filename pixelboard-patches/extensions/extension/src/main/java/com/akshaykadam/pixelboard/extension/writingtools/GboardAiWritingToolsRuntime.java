@@ -147,7 +147,7 @@ public final class GboardAiWritingToolsRuntime {
     static final Long ENFORCED_ADD_PENDING_OOVS_MAX_MS = 500L;
     static final String FLAG_THRESHOLD_FOR_CANDIDATES_FROM_USER_HISTORY =
             "threshold_for_candidates_from_user_history";
-    static final Double ENFORCED_THRESHOLD_FOR_CANDIDATES_FROM_USER_HISTORY = -2.0d;
+    static final Double ENFORCED_THRESHOLD_FOR_CANDIDATES_FROM_USER_HISTORY = 0.0d;
     static final String FLAG_FIX_FIRST_AUTO_CORRECTION_COMMIT =
             "fix_first_auto_correction_commit";
     static final String FLAG_LEARNING_FOR_EDITOR_WITHOUT_AUTO_CORRECTION =
@@ -638,7 +638,8 @@ public final class GboardAiWritingToolsRuntime {
                     && originalResult instanceof String) {
                 return "";
             }
-            if ((FLAG_ON_DEMAND_FEATURE_SPLIT.equals(flagName)
+            if ((FLAG_ENABLE_DECODER_RESPONSE_WAIT_WITHOUT_LOCK.equals(flagName)
+                    || FLAG_ON_DEMAND_FEATURE_SPLIT.equals(flagName)
                     || FLAG_ENABLE_SIGNBOARD.equals(flagName)
                     || FLAG_SIGNBOARD_PROMPT_MANUAL_TRIGGER.equals(flagName)
                     || FLAG_AUTO_SHOW_SIGNBOARD.equals(flagName)
@@ -1053,6 +1054,17 @@ public final class GboardAiWritingToolsRuntime {
                 } catch (Throwable ignored) {
                     UNLOCK_RECEIVER_REGISTERED.set(false);
                 }
+            }
+        } else {
+            // Keep the renamed keyboard's privacy-safe default enforced if a stock
+            // preference migration or another component re-enables entity extraction.
+            try {
+                android.content.SharedPreferences prefs =
+                        android.preference.PreferenceManager.getDefaultSharedPreferences(context);
+                if (prefs.getBoolean(PREF_KEY_ENABLE_ENTITY_EXTRACTION, false)) {
+                    prefs.edit().putBoolean(PREF_KEY_ENABLE_ENTITY_EXTRACTION, false).apply();
+                }
+            } catch (Throwable ignored) {
             }
         }
     }
